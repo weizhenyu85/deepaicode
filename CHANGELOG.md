@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.6 — 2026-12-19
+
+上游 2026-12-19 起调整模型与额度（实测）：
+
+- **模型目录 35 个，仅 4 个免费**（`nemotron-3.5-lightning-free`、`subq-savant-1.4`、
+  `beam-contributor`、`glyph-cluster`）。原先免费的 `glm-5.3-flash` 等改为 premier
+  （每次 0.1–0.4 Theos），高档模型 10–40。兜底快照同步为 2026-12-19 全量 35 个。
+- **车道版本升到 10**：`LANE_PROBE_SEQUENCE` 首位加入 `"10"`，与上游当前值对齐。
+- **额度不足错误**：`403 theos_exhausted` / "needs DeepAI Pro or purchased Theos"
+  映射为“额度不足：该模型需要 DeepAI Pro 或购买 Theos（免费模型可用）”。
+- **额度面板**：`/theos` 新增 `purchased` / `locked_models` / `check_in` 字段；
+  已购 Theos 会显示，`granted=0` 且有 `check_in` 时提示“需在官方客户端签到”。
+- 说明：上游新的 `check_in`（nonce + 等待）属于防多号刷额度的机制，插件未实现自动签到。
+
 ## 0.2.5 — 2026-11-19
 
 回应 issue #9（长对话 `200 + unexpected EOF`）：

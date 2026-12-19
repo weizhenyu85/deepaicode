@@ -6,7 +6,7 @@
 import { randomBytes } from "node:crypto";
 
 export const PROVIDER = "deepaicode";
-export const VERSION = "0.2.5";
+export const VERSION = "0.2.6";
 
 /**
  * 插件自己的 UA，所有直连请求显式携带。
@@ -26,7 +26,7 @@ export const DEFAULT_LANE_VERSION = "4";
  * 车道自动探测序列（laneVersion: "auto" 时按序试 /models，取第一个 200 的值）：
  * 当前已知值在前（1 个请求即可定案），之后从高到低覆盖未来升级，再回落旧值。
  */
-export const LANE_PROBE_SEQUENCE = ["4", "5", "6", "8", "12", "3", "2"];
+export const LANE_PROBE_SEQUENCE = ["10", "4", "5", "6", "8", "12", "3", "2"];
 
 export const HEADER_KEY = "Api-Key";
 export const HEADER_LANE = "X-DeepAI-Code-Theos";
@@ -69,28 +69,45 @@ export const CHECKIN_LOCK_TTL_MS = 6 * 60 * 60 * 1000;
  * 只用于“没登录 / 目录请求失败”时仍然有模型可选；正常路径永远以动态目录为准。
  */
 export const FALLBACK_MODELS = [
-  { id: "glm-5.3-flash", name: "GLM 5.3 Flash", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: false, theosPerRequest: "0" },
-  { id: "deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: false, theosPerRequest: "0" },
-  { id: "mimo-2.6-flash", name: "MiMo 2.6 Flash", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: false, theosPerRequest: "0" },
-  { id: "solar-mini-4", name: "Solar Mini 4", reasoning: true, input: ["text"], contextWindow: 524288, maxTokens: 131072, premier: false, theosPerRequest: "0" },
-  { id: "gpt-6-luna", name: "GPT-6 Luna", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 128000, premier: false, theosPerRequest: "0" },
-  { id: "mimo-2.6-pro", name: "MiMo 2.6 Pro", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: false, theosPerRequest: "0" },
-  { id: "crouton-alpha", name: "Crouton Alpha", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: false, theosPerRequest: "0" },
+  { id: "nemotron-3.5-lightning-free", name: "Nemotron 3.5 Lightning Free", reasoning: true, input: ["text"], contextWindow: 320000, maxTokens: 65000, premier: false, theosPerRequest: "0" },
+  { id: "subq-savant-1.4", name: "SubQ Savant 1.4", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: false, theosPerRequest: "0" },
+  { id: "beam-contributor", name: "Beam Contributor", reasoning: true, input: ["text"], contextWindow: 320000, maxTokens: 131072, premier: false, theosPerRequest: "0" },
   { id: "glyph-cluster", name: "Glyph Cluster", reasoning: true, input: ["text"], contextWindow: 256000, maxTokens: 131072, premier: false, theosPerRequest: "0" },
-  { id: "deepai-cyber", name: "DeepAI Cyber", reasoning: true, input: ["text"], contextWindow: 65536, maxTokens: 8192, premier: false, theosPerRequest: "0" },
-  { id: "gpt-6.1-sol", name: "GPT-6.1 Sol", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 128000, premier: true, theosPerRequest: "10" },
-  { id: "gemini-4-argon", name: "Gemini 4 Argon", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: true, theosPerRequest: "10" },
-  { id: "glm-5.3", name: "GLM 5.3", reasoning: true, input: ["text"], contextWindow: 1048576, maxTokens: 131072, premier: true, theosPerRequest: "3" },
-  { id: "kimi-k3", name: "Kimi K3", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: true, theosPerRequest: "3" },
-  { id: "muse-spark-1.3", name: "Muse Spark 1.3", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: true, theosPerRequest: "6" },
-  { id: "claude-opus-5-5", name: "Claude Opus 5.5", reasoning: true, input: ["text", "image"], contextWindow: 1000000, maxTokens: 64000, premier: true, theosPerRequest: "15" },
-  { id: "muse-wonder", name: "Muse Wonder", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 131072, premier: true, theosPerRequest: "15" },
-  { id: "claude-fable-5-1", name: "Claude Fable 5.1", reasoning: true, input: ["text", "image"], contextWindow: 1000000, maxTokens: 64000, premier: true, theosPerRequest: "25" },
-  { id: "gpt-6-astra", name: "GPT-6 Astra", reasoning: true, input: ["text", "image"], contextWindow: 1048576, maxTokens: 128000, premier: true, theosPerRequest: "50", api: "openai-responses" },
+  { id: "glm-5.3-flash", name: "GLM 5.3 Flash", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "0.1" },
+  { id: "deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash 1214", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "0.1" },
+  { id: "qwen-4-35b-a3b", name: "Qwen 4 35B A3B", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 262144, premier: true, theosPerRequest: "0.1" },
+  { id: "minimax-m3.1-flash", name: "MiniMax M3.1 Flash", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "0.2" },
+  { id: "muse-ember", name: "Muse Ember 1.1", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "0.1" },
+  { id: "gpt-6-luna", name: "GPT-6 Luna", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 128000, premier: true, theosPerRequest: "0.2" },
+  { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", reasoning: true, input: ["text", "image"], contextWindow: 95000, maxTokens: 64000, premier: true, theosPerRequest: "0.3" },
+  { id: "mimo-2.6-flash", name: "MiMo 2.6 Flash", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "0.2" },
+  { id: "inkling-2-mini", name: "Inkling 2 Mini", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "0.2" },
+  { id: "deepai-cyber", name: "DeepAI Cyber", reasoning: true, input: ["text"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "0.3" },
+  { id: "mimo-2.6-pro", name: "MiMo 2.6 Pro", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "1" },
+  { id: "minimax-m3", name: "MiniMax M3", reasoning: true, input: ["text"], contextWindow: 320000, maxTokens: 131000, premier: true, theosPerRequest: "2" },
+  { id: "deepseek-v4.1-flash-fast", name: "DeepSeek V4.1 Flash 1214 Ultrafast", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "2" },
+  { id: "ergo-1.0", name: "Ergo 1.0", reasoning: true, input: ["text"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "2" },
+  { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 128000, premier: true, theosPerRequest: "10" },
+  { id: "gemini-4-neon", name: "Gemini 4 Neon", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "12" },
+  { id: "glm-5.3", name: "GLM 5.3", reasoning: true, input: ["text"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "3" },
+  { id: "kimi-k3", name: "Kimi K3", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "3" },
+  { id: "kimi-k3.1-pro", name: "Kimi K3.1 Pro", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "3" },
+  { id: "minimax-m4", name: "MiniMax M4", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "3" },
+  { id: "step-5", name: "Step 5", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 64000, premier: true, theosPerRequest: "3" },
+  { id: "glm-5.4", name: "GLM 5.4", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 128000, premier: true, theosPerRequest: "4" },
+  { id: "muse-spark-1.3", name: "Muse Spark 1.3", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "6" },
+  { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "8" },
+  { id: "gemini-4-carbon", name: "Gemini 4 Carbon", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "10" },
+  { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 64000, premier: true, theosPerRequest: "10" },
+  { id: "claude-opus-5-5", name: "Claude Opus 5.5", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 64000, premier: true, theosPerRequest: "15" },
+  { id: "muse-wonder", name: "Muse Wonder", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "15" },
+  { id: "qwen-3.8-max-prime", name: "Qwen 3.8 Max Prime", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 131072, premier: true, theosPerRequest: "15" },
+  { id: "claude-fable-5-2", name: "Claude Fable 5.2", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 64000, premier: true, theosPerRequest: "20" },
+  { id: "gpt-6.3-astra", name: "GPT-6.3 Astra", reasoning: true, input: ["text", "image"], contextWindow: 320000, maxTokens: 128000, premier: true, theosPerRequest: "40", api: "openai-responses" },
 ];
 
 /** 模型目录快照的采集日期（写进 PROTOCOL.md / README，避免被当成实时数据）。 */
-export const FALLBACK_SNAPSHOT_DATE = "2026-11-08";
+export const FALLBACK_SNAPSHOT_DATE = "2026-12-19";
 
 export const DEFAULT_OPTIONS = {
   baseOrigin: DEFAULT_BASE_ORIGIN,

@@ -23,12 +23,15 @@ const MESSAGES = {
     errLane: "上游不接受当前车道版本（426）。把选项 laneVersion 调成上游要求的值，或更新插件。",
     errTimeout: "操作超时，请重试。",
     errRedirect: "上游把请求重定向到了登录页（鉴权失败）。请重新登录。",
+    errTheosExhausted: "额度不足：该模型需要 DeepAI Pro 或购买 Theos（免费模型可用）。",
 
     usageTodayName: "今日 Theos",
     usagePending: "今日额度待发放",
     usageLeftDisplay: "剩 {balance} / {granted} theos",
     usageCredits: "{n} credits",
     usageCheckinLocked: "今日签到次数已达上游上限，额度窗口明日恢复",
+    usageCheckinRequired: "今日额度待发放（需在官方 DeepAI 客户端完成签到）",
+    usagePurchased: "另有已购 {n} theos",
 
     checkinGranted: "今日额度已领取",
     checkinAlready: "今天已经领过",
@@ -62,12 +65,15 @@ const MESSAGES = {
     errLane: "Upstream rejected the lane version (426). Set the laneVersion option to the expected value.",
     errTimeout: "Timed out. Please retry.",
     errRedirect: "Upstream redirected to the sign-in page (auth failed). Please sign in again.",
+    errTheosExhausted: "Not enough Theos: this model needs DeepAI Pro or purchased Theos (free models still work).",
 
     usageTodayName: "Today's theos",
     usagePending: "Today's grant not issued yet",
     usageLeftDisplay: "{balance} / {granted} theos left",
     usageCredits: "{n} credits",
     usageCheckinLocked: "Daily check-in limit reached upstream; quota window returns tomorrow",
+    usageCheckinRequired: "Today's grant not issued (finish check-in in the official DeepAI client)",
+    usagePurchased: "plus {n} purchased theos",
 
     checkinGranted: "Today's quota claimed",
     checkinAlready: "Already claimed today",

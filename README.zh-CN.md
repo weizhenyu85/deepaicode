@@ -37,15 +37,17 @@ magpie plugin add ./deepaicode                 # 本地文件夹
 ## 使用
 
 ```
-deepaicode/glm-5.3-flash          # 免费模型（2026-11-06 快照：14 个里 8 个免费）
-deepaicode/claude-opus-5-5        # premier 模型，消耗 Theos
-deepaicode/gpt-6-astra            # 仅 Responses 通道
+deepaicode/nemotron-3.5-lightning-free   # 免费（2026-12-19：35 个里仅 4 个免费）
+deepaicode/glyph-cluster                 # 免费
+deepaicode/gemini-4-carbon               # premier，消耗 Theos（需余额/Pro）
+deepaicode/gpt-6.3-astra                 # 仅 Responses 通道
 ```
 
-模型目录动态拉取（`/deepai_code/models`），拉不到时用 2026-11-06 快照兜底。
-`theosPerRequest == "0"` → magpie 的 `free: true`；premier 的价格（3/10/15/25/50）→ `rate`。
+模型目录动态拉取（`/deepai_code/models`），拉不到时用 2026-12-19 快照兜底。
+`theosPerRequest == "0"` → magpie 的 `free: true`；premier 的价格（0.1 … 40）→ `rate`。
+2026-12-19 起只有 4 个免费模型，其余消耗 Theos；账号无余额时返回 `403 theos_exhausted`。
 
-`gpt-6-astra` 用模型级 npm 覆盖（`@ai-sdk/openai`），magpie 会把它发往 Responses 端点。
+`gpt-6.3-astra` 用模型级 npm 覆盖（`@ai-sdk/openai`），magpie 会把它发往 Responses 端点。
 
 ## 额度与签到
 

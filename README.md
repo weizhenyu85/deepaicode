@@ -41,16 +41,18 @@ key prompt for `api` methods).
 ## Use
 
 ```
-deepaicode/glm-5.3-flash          # free models (8 of 14 as of 2026-11-06)
-deepaicode/claude-opus-5-5        # premier models spend Theos
-deepaicode/gpt-6-astra            # Responses-only model
+deepaicode/nemotron-3.5-lightning-free   # free (4 free models as of 2026-12-19)
+deepaicode/glyph-cluster                 # free
+deepaicode/gemini-4-carbon               # premier: spends Theos (needs balance/Pro)
+deepaicode/gpt-6.3-astra                 # Responses-only model
 ```
 
-The catalog is fetched dynamically (`/deepai_code/models`), with a 2026-11-06 snapshot as
+The catalog is fetched dynamically (`/deepai_code/models`), with a 2026-12-19 snapshot as
 fallback. `theosPerRequest == "0"` becomes magpie's `free: true`; premier prices
-(3/10/15/25/50) become `rate`.
+(0.1 … 40) become `rate`. As of 2026-12-19 only 4 models are free; the rest spend Theos
+and return `403 theos_exhausted` when the account has no balance.
 
-`gpt-6-astra` uses a per-model npm override (`@ai-sdk/openai`) so magpie sends it to the
+`gpt-6.3-astra` uses a per-model npm override (`@ai-sdk/openai`) so magpie sends it to the
 Responses endpoint.
 
 ## Quota and check-in

@@ -60,6 +60,9 @@ export function describeError(err, { lang = "zh" } = {}) {
 
   if (status === 401) return t(lang, "errSignInExpired");
   if (status === 426) return t(lang, "errLane");
+  if (status === 403 && /theos_exhausted|needs DeepAI Pro|not enough Theos/i.test(raw)) {
+    return t(lang, "errTheosExhausted");
+  }
   if (/redirect/i.test(raw)) return t(lang, "errRedirect");
   if (/timeout|timed out|AbortError/i.test(raw)) return t(lang, "errTimeout");
   return raw || t(lang, "errSignInExpired");

@@ -29,13 +29,16 @@ export function buildDirectUsage({ allowance, summary, username = "", lang = "zh
 
   const balance = toNumber(allowance.balance, 0);
   const granted = toNumber(allowance.granted, 0);
+  const purchased = toNumber(allowance.purchased, 0);
   const window = {
     name: t(lang, "usageTodayName"),
     unit: "theos",
     aside: false,
     display: granted > 0
       ? t(lang, "usageLeftDisplay", { balance: formatNumber(balance), granted: formatNumber(granted) })
-      : t(lang, "usagePending"),
+      : allowance.checkIn
+        ? t(lang, "usageCheckinRequired")
+        : t(lang, "usagePending"),
   };
   if (granted > 0) {
     // magpie 的 amount 是“窗口内的已用量”，不是剩余量：已用 = 总额度 - 余额。
@@ -44,7 +47,9 @@ export function buildDirectUsage({ allowance, summary, username = "", lang = "zh
   }
   if (allowance.refreshAt) window.resetsAt = allowance.refreshAt;
 
+  if (purchased > 0) window.aside = false;
   usage.windows.push(window);
+  if (purchased > 0) usage.purchased = t(lang, "usagePurchased", { n: formatNumber(purchased) });
   return usage;
 }
 

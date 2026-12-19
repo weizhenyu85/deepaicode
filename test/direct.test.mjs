@@ -12,6 +12,7 @@ import {
 } from "../src/direct.mjs";
 import { DEFAULT_LANE_VERSION, VERSION } from "../src/constants.mjs";
 import { buildDirectCheckin, buildDirectUsage } from "../src/usage.mjs";
+import { describeError } from "../src/util.mjs";
 
 function jsonResponse(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -59,7 +60,7 @@ test("resolveLaneVersion：auto 按序列探测并缓存（同 origin 只探一�
   const origin = "https://lane-auto.test";
   assert.equal(await resolveLaneVersion(origin, { fetchImpl, key: "probe-key" }), "5");
   assert.equal(await resolveLaneVersion(origin, { fetchImpl, key: "probe-key" }), "5", "第二次应命中缓存");
-  assert.deepEqual(seen, [["4", "probe-key"], ["5", "probe-key"]]);
+  assert.deepEqual(seen, [["10", "probe-key"], ["4", "probe-key"], ["5", "probe-key"]]);
 });
 
 test("resolveLaneVersion：探测网络错误时退回默认车道", async () => {
@@ -115,6 +116,20 @@ test("getTheos：URL 与头正确", async () => {
   });
   assert.equal(captured.url, "https://api.deepai.org/deepai_code/theos");
   assert.equal(captured.headers["Api-Key"], "k");
+});
+
+test("normalizeAllowance：purchased / locked_models / check_in", () => {
+  const a = normalizeAllowance({ balance: "0", granted: "0", purchased: "50", locked_models: ["x"], check_in: { nonce: "n", seconds: 600 } });
+  assert.equal(a.purchased, "50");
+  assert.deepEqual(a.lockedModels, ["x"]);
+  assert.equal(a.checkIn.seconds, 600);
+});
+
+test("describeError：403 theos_exhausted / not enough Theos 映射为额度不足", () => {
+  const zh = describeError({ status: 403, message: "This model needs DeepAI Pro or purchased Theos." }, { lang: "zh" });
+  assert.match(zh, /额度不足/);
+  const en = describeError({ status: 403, message: "DeepAI Code: You do not have enough Theos left for this request." }, { lang: "en" });
+  assert.match(en, /Not enough Theos|theos/i);
 });
 
 test("normalizeAllowance：字符串数值与 refresh_at 归一化", () => {

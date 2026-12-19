@@ -126,6 +126,9 @@ export function normalizeAllowance(payload = {}) {
     refreshAt: parseResetTime(payload?.refresh_at),
     rawRefreshAt: payload?.refresh_at ?? "",
     laneVersion: payload?.lane_version ?? null,
+    purchased: String(payload?.purchased ?? ""),
+    lockedModels: Array.isArray(payload?.locked_models) ? payload.locked_models : [],
+    checkIn: payload?.check_in && typeof payload.check_in === "object" ? payload.check_in : null,
   };
 }
 
